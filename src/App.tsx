@@ -1,121 +1,122 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { ArrowDown, ArrowRight, Menu, X } from 'lucide-react'
+
+const navigation = [
+  { label: 'Discover', href: '#discover' },
+  { label: 'Collection', href: '#collection' },
+  { label: 'Our Story', href: '#story' },
+]
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+    <main>
+      <div className="announcement">
+        <p>THE ART OF SCENT — DISCOVER THE WORLD OF NOIR</p>
+      </div>
+
+      <header className="site-header">
+        <a className="wordmark" href="#" aria-label="NOIR home">
+          NOIR<span>.</span>
+        </a>
+
+        <nav className={`navigation ${menuOpen ? 'navigation-open' : ''}`}>
+          {navigation.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <a className="header-cta" href="#collection">
+          Explore fragrances <ArrowRight size={14} />
+        </a>
+
         <button
+          className="mobile-menu"
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
         >
-          Count is {count}
+          {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      <section className="hero-section" id="discover">
+        <div className="hero-content">
+          <p className="eyebrow">
+            <span /> AN EXPRESSION OF INDIVIDUALITY
+          </p>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <h1>
+            Beyond
+            <br />
+            <span>the ordinary.</span>
+          </h1>
+
+          <p className="hero-description">
+            A world of extraordinary fragrances, crafted for those who
+            leave an impression without saying a word.
+          </p>
+
+          <a className="primary-button" href="#collection">
+            Discover the collection
+            <ArrowRight size={16} />
+          </a>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+
+        <div className="hero-artwork">
+          <div className="artwork-glow" />
+          <div className="artwork-frame">
+            <span className="artwork-index">NO. 001 — THE SIGNATURE</span>
+            <span className="artwork-caption">A STUDY IN ELEGANCE</span>
+          </div>
+          <div className="hero-side-note">EAU DE PARFUM · 01</div>
+        </div>
+
+        <div className="hero-footer">
+          <span>01 / THE NOIR EXPERIENCE</span>
+          <a href="#story">
+            SCROLL TO EXPLORE <ArrowDown size={13} />
+          </a>
+          <span>EST. MMXXVI</span>
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <section className="intro-section" id="story">
+        <p className="eyebrow">THE PHILOSOPHY OF NOIR</p>
+        <h2>
+          Scent is more than a fragrance.
+          <br />
+          <span>It is a signature.</span>
+        </h2>
+        <p>
+          Created for the moments that become memories. NOIR celebrates
+          the beauty of individuality through distinctive fragrances
+          and timeless design.
+        </p>
+      </section>
+
+      <section className="collection-placeholder" id="collection">
+        <p className="eyebrow">THE COLLECTION</p>
+        <h2>Discover your signature.</h2>
+        <p>Something extraordinary is taking shape.</p>
+      </section>
+
+      <footer className="site-footer">
+        <a className="wordmark" href="#">
+          NOIR<span>.</span>
+        </a>
+        <p>THE ART OF SCENT.</p>
+        <span>© 2026 NOIR. ALL RIGHTS RESERVED.</span>
+      </footer>
+    </main>
   )
 }
 

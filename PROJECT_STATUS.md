@@ -7,7 +7,7 @@
 - Repository: https://github.com/Biniam777/noir
 - Local directory: ~/Projects/noir
 - Branch: main
-- Current checkpoint: CP2
+- Current checkpoint: CP3
 
 ## Checkpoint Progress
 
@@ -36,13 +36,13 @@ Status: Complete
 Status: Pending final Git commit and push
 
 ### CP3 — Visual Identity and Website Foundation
-- [ ] Brand design system
-- [ ] Typography and color palette
-- [ ] Global layout
-- [ ] Navigation
-- [ ] Responsive structure
+- [x] Brand design system
+- [x] Typography and color palette
+- [x] Global layout
+- [x] Navigation
+- [x] Responsive structure
 
-Status: Upcoming
+Status: In progress
 
 ### CP4 — Three.js Environment
 - [ ] Three.js scene
