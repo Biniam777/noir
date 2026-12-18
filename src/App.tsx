@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { ArrowDown, ArrowRight, Menu, X } from 'lucide-react'
+const FragranceScene = lazy(() => import('./three/scenes/FragranceScene'))
 
 const navigation = [
   { label: 'Discover', href: '#discover' },
@@ -73,10 +74,15 @@ function App() {
 
         <div className="hero-artwork">
           <div className="artwork-glow" />
-          <div className="artwork-frame">
+
+          <div className="artwork-frame scene-frame">
+            <Suspense fallback={<div className="scene-loading">PREPARING THE EXPERIENCE</div>}>
+              <FragranceScene />
+            </Suspense>
             <span className="artwork-index">NO. 001 — THE SIGNATURE</span>
             <span className="artwork-caption">A STUDY IN ELEGANCE</span>
           </div>
+
           <div className="hero-side-note">EAU DE PARFUM · 01</div>
         </div>
 

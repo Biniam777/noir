@@ -33,7 +33,7 @@ Status: Complete
 - [x] Production build verified
 - [x] ESLint verified
 
-Status: Pending final Git commit and push
+Status: Complete
 
 ### CP3 — Visual Identity and Website Foundation
 - [x] Brand design system
@@ -42,13 +42,15 @@ Status: Pending final Git commit and push
 - [x] Navigation
 - [x] Responsive structure
 
-Status: In progress
+Status: Complete
 
 ### CP4 — Three.js Environment
-- [ ] Three.js scene
-- [ ] Camera setup
-- [ ] Lighting and environment
-- [ ] Rendering configuration
+- [x] Three.js scene
+- [x] Camera setup
+- [x] Lighting and environment
+- [x] Rendering configuration
+
+Status: Complete
 
 ### CP5 — 3D Product Creation
 - [ ] Perfume bottle model

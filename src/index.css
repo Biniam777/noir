@@ -496,3 +496,43 @@ button {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Three.js fragrance studio */
+
+.scene-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scene-frame::before {
+  content: none;
+}
+
+.scene-canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.scene-frame .artwork-index,
+.scene-frame .artwork-caption {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.artwork-glow {
+  pointer-events: none;
+}
+
+.scene-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  background: #100e0b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
