@@ -7,7 +7,7 @@
 - Repository: https://github.com/Biniam777/noir
 - Local directory: ~/Projects/noir
 - Branch: main
-- Current checkpoint: CP3
+- Current checkpoint: CP5
 
 ## Checkpoint Progress
 
@@ -53,10 +53,13 @@ Status: Complete
 Status: Complete
 
 ### CP5 — 3D Product Creation
-- [ ] Perfume bottle model
-- [ ] Glass materials
-- [ ] Liquid and product details
-- [ ] Textures and optimization
+- [x] Blender perfume bottle model created and exported
+- [x] Glass materials and bottle detailing
+- [x] Amber liquid volume and animated surface
+- [x] Interactive bottle presentation and orbital gold rings
+- [ ] Final asset and rendering performance optimization
+
+Status: In progress
 
 ### CP6 — Advanced Animation
 - [ ] GSAP animation system

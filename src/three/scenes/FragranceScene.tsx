@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
+import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import type { Mesh, Group } from 'three'
+import PerfumeBottle from '../components/PerfumeBottle'
 
 function RotatingRings() {
   const group = useRef<Group>(null)
@@ -15,7 +17,7 @@ function RotatingRings() {
   return (
     <group ref={group}>
       <mesh>
-        <torusGeometry args={[1.12, 0.008, 16, 120]} />
+        <torusGeometry args={[0.91, 0.007, 16, 160]} />
         <meshStandardMaterial
           color="#c3a36e"
           metalness={0.9}
@@ -24,7 +26,7 @@ function RotatingRings() {
       </mesh>
 
       <mesh rotation={[0.5, 0.2, 0.35]}>
-        <torusGeometry args={[1.3, 0.005, 16, 120]} />
+        <torusGeometry args={[1.02, 0.005, 16, 160]} />
         <meshStandardMaterial
           color="#8c7046"
           metalness={0.85}
@@ -77,9 +79,9 @@ function StudioFloor() {
     >
       <planeGeometry args={[200, 200]} />
       <meshStandardMaterial
-        color="#100e0b"
-        metalness={0.45}
-        roughness={0.35}
+        color="#15120e"
+        metalness={0.18}
+        roughness={0.6}
       />
     </mesh>
   )
@@ -89,6 +91,31 @@ function StudioScene() {
   return (
     <>
       <color attach="background" args={['#100e0b']} />
+      <fog attach="fog" args={['#100e0b', 5, 18]} />
+
+      <Environment resolution={256}>
+        <Lightformer
+          form="rect"
+          intensity={4}
+          color="#fff1d8"
+          position={[-3, 2, 2]}
+          scale={[2, 4, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={5}
+          color="#ffffff"
+          position={[3, 1, 1]}
+          scale={[1.5, 4, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={3}
+          color="#d9b77e"
+          position={[0, 3, -3]}
+          scale={[4, 2, 1]}
+        />
+      </Environment>
 
       <ambientLight intensity={0.55} />
 
@@ -109,16 +136,33 @@ function StudioScene() {
         color="#a7834d"
       />
 
+      <spotLight
+        position={[-3, 1.5, 3]}
+        angle={0.3}
+        penumbra={1}
+        intensity={45}
+        color="#fff0d8"
+      />
+
+      <spotLight
+        position={[3, 2, 2]}
+        angle={0.35}
+        penumbra={1}
+        intensity={60}
+        color="#d8b77e"
+      />
+
       <pointLight
         position={[0, 0, 3]}
         intensity={18}
         color="#d7b77e"
       />
 
-      <group position={[0, 0.15, 0]}>
+      <group position={[0, 0.33, -0.15]}>
         <RotatingRings />
       </group>
 
+      <PerfumeBottle />
       <Pedestal />
       <StudioFloor />
     </>
@@ -131,10 +175,25 @@ export default function FragranceScene() {
       className="scene-canvas"
       shadows
       dpr={[1, 1.5]}
-      camera={{ position: [0, 0.2, 6.5], fov: 38 }}
+      camera={{ position: [0, 0.45, 6.5], fov: 38 }}
       gl={{ antialias: true, alpha: false }}
     >
       <StudioScene />
+
+      <OrbitControls
+        makeDefault
+        target={[0, 0.45, 0]}
+        enableDamping
+        dampingFactor={0.08}
+        enablePan={false}
+        enableZoom
+        minDistance={2.8}
+        maxDistance={9}
+        minPolarAngle={0.05}
+        maxPolarAngle={Math.PI - 0.05}
+        rotateSpeed={0.85}
+        zoomSpeed={0.8}
+      />
     </Canvas>
   )
 }
